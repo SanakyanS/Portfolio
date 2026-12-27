@@ -114,10 +114,8 @@ export default function Hero() {
 
               <MagneticButton>
                 <a 
-                  href="/SANAKYAN_RESUME.pdf" 
+                  href="/SANAKYAN_RESUME.pdf?v=20261227" 
                   download="Sanakyan_S_Resume.pdf" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
                   className="btn-outline-luxury group"
                 >
                   <Download size={14} className="text-silver group-hover:text-white transition-colors" />

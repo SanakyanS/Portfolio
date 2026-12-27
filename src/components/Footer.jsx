@@ -26,10 +26,8 @@ export default function Footer() {
           {/* Social Links & Resume & Back to Top */}
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="/SANAKYAN_RESUME.pdf"
+              href="/SANAKYAN_RESUME.pdf?v=20261227"
               download="Sanakyan_S_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
               className="flex items-center gap-2 text-xs font-mono px-4 py-2 rounded-full border border-[#C7A86B]/40 hover:border-[#C7A86B] text-[#C7A86B] hover:text-white bg-[#C7A86B]/[0.06] hover:bg-[#C7A86B]/[0.15] transition-all"
             >
               <Download size={13} />
