@@ -1,157 +1,170 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Layers, Cpu, Sparkles, Users, Award, Briefcase, GraduationCap } from 'lucide-react';
-import SpotlightCard from './SpotlightCard';
+import React from 'react';
+import { motion } from 'framer-motion';
+import {
+  Briefcase,
+  GraduationCap,
+  MapPin,
+  Languages,
+  Layers,
+  Sparkles,
+  Cloud,
+} from 'lucide-react';
 import AnimatedCounter from './AnimatedCounter';
 
-const FOCUS_AREAS = [
+const STATS = [
+  { label: 'Experience', value: 1, suffix: '+ Yr' },
+  { label: 'Eng. Roles', value: 3, suffix: '' },
+  { label: 'AI / ML Builds', value: 3, suffix: '' },
+  { label: 'B.Tech CGPA', value: 7.96, decimals: 2, suffix: '' },
+];
+
+const PILLARS = [
   {
     icon: Layers,
-    title: 'Enterprise Full-Stack',
-    description: 'Building internal tools and web apps using Angular, TypeScript, Python, Flask, and PostgreSQL with a focus on usability and reliability.',
-  },
-  {
-    icon: Cpu,
-    title: 'Computer Vision & ML',
-    description: 'Hands-on experience training classifiers, preprocessing video streams with OpenCV, and evaluating models on real-world datasets.',
+    title: 'Full-Stack Enterprise',
+    desc: 'Flask & FastAPI REST backends, Pandas data pipelines, PostgreSQL models, and Angular 14 / TypeScript UIs.',
+    tags: ['Python', 'Flask', 'Angular 14', 'PostgreSQL'],
   },
   {
     icon: Sparkles,
-    title: 'Applied AI & LLMs',
-    description: 'Exploring practical generative AI workflows, structured prompt engineering, and the fundamentals of Retrieval-Augmented Generation (RAG).',
+    title: 'Generative AI & CV',
+    desc: 'LLM apps with Azure OpenAI & AI Foundry SDK, structured prompt engineering, RAG basics, and OpenCV pipelines.',
+    tags: ['Azure OpenAI', 'LangGraph', 'FAISS', 'OpenCV'],
   },
   {
-    icon: Users,
-    title: 'Collaborative Engineering',
-    description: 'Comfortable with Agile sprints, code reviews, Git collaboration, and communicating across cross-functional engineering teams.',
-  },
-];
-
-const METRICS = [
-  {
-    label: 'B.Tech IT CGPA',
-    value: 7.96,
-    decimals: 2,
-    suffix: ' / 10',
-    subtitle: 'Vels Institute of Science & Technology',
-    icon: GraduationCap,
-  },
-  {
-    label: 'Enterprise Role',
-    value: 2026,
-    decimals: 0,
-    prefix: '',
-    suffix: '',
-    subtitle: 'Software Engineer Apprentice at Fidelity',
-    icon: Briefcase,
-  },
-  {
-    label: 'Professional Certifications',
-    value: 7,
-    decimals: 0,
-    suffix: '+',
-    subtitle: 'Microsoft, Coursera, IBM, Vanderbilt',
-    icon: Award,
+    icon: Cloud,
+    title: 'Security & Delivery',
+    desc: 'Azure AD / Entra ID auth with MSAL, RBAC enforcement, Docker, CI/CD, and Agile Scrum engineering workflows.',
+    tags: ['Entra ID', 'Docker', 'GitHub Actions', 'Mainframe'],
   },
 ];
 
 export default function About() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
-
   return (
-    <section id="about" className="py-24 sm:py-28 border-t border-white/[0.05]">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* Natural Human Section Header */}
-          <div className="max-w-3xl mb-14">
-            <span className="eyebrow-label mb-3">ABOUT ME</span>
-            <h2 className="h2-editorial mb-5">
-              A software engineer focused on building useful systems.
-            </h2>
-            <div className="space-y-4 body-editorial">
-              <p>
-                I'm Sanakyan, a software engineer based in Chennai, India. Right now, I'm at <span className="text-ivory font-medium">Fidelity Investments</span> where I build and maintain internal enterprise applications with Angular, TypeScript, Python/Flask, and PostgreSQL.
+    <section id="about" className="py-16 sm:py-20 border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="eyebrow-label mb-2">ABOUT</span>
+            <h2 className="h2-section">Snapshot &amp; Focus</h2>
+          </div>
+          <p className="text-xs font-mono text-silver">
+            B.Tech IT · VISTAS · 2021–2025
+          </p>
+        </div>
+
+        {/* Bento Grid — scannable in seconds, not an essay */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Bio Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-8 dev-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+          >
+            <div className="space-y-3">
+              <p className="text-base sm:text-lg text-ivory leading-relaxed font-medium">
+                I build reliable enterprise web applications by day and explore practical Generative AI &amp; computer vision projects alongside.
               </p>
-              <p>
-                My background is in Information Technology (B.Tech from Vels Institute, graduating with a 7.96 CGPA). Over the past couple of years, I've worked across two software internships and an enterprise apprenticeship, giving me practical experience in shipping code, collaborating in Agile sprints, and solving real user problems.
-              </p>
-              <p>
-                Beyond standard web development, I have a strong interest in computer vision and applied machine learning. Whether it's training an image classifier to detect motorcycle helmets or experimenting with LLMs to streamline workflows, I love turning technical ideas into working code.
+              <p className="text-sm text-silver leading-relaxed">
+                With 1+ year across Fidelity Investments and two software internships, I work end-to-end across backend REST APIs, database modeling, authentication, and responsive frontends — backed by solid fundamentals in data structures, OOP, system design, and Agile delivery.
               </p>
             </div>
-          </div>
 
-          {/* Animated Highlight Metrics Strip */}
-          <div className="grid sm:grid-cols-3 gap-4 mb-12">
-            {METRICS.map((metric, idx) => {
-              const Icon = metric.icon;
-              return (
-                <motion.div
-                  key={metric.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.15 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <SpotlightCard className="surface-luxury p-5 rounded-xl border border-white/[0.06] flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-[#C7A86B]/10 border border-[#C7A86B]/25 flex items-center justify-center text-[#C7A86B] shrink-0">
-                      <Icon size={18} />
-                    </div>
-                    <div>
-                      <div className="text-xl sm:text-2xl font-semibold text-ivory tracking-tight">
-                        <AnimatedCounter
-                          value={metric.value}
-                          decimals={metric.decimals}
-                          prefix={metric.prefix || ''}
-                          suffix={metric.suffix || ''}
-                        />
-                      </div>
-                      <div className="text-xs font-mono text-silver uppercase tracking-wider">
-                        {metric.label}
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              );
-            })}
-          </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-white/[0.07]">
+              <div className="flex items-start gap-2">
+                <Briefcase size={14} className="text-[#c7a86b] mt-0.5 shrink-0" />
+                <div>
+                  <div className="text-[10px] font-mono text-zinc-500 uppercase">Current</div>
+                  <div className="text-xs text-ivory font-medium">Fidelity</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <GraduationCap size={14} className="text-[#c7a86b] mt-0.5 shrink-0" />
+                <div>
+                  <div className="text-[10px] font-mono text-zinc-500 uppercase">Degree</div>
+                  <div className="text-xs text-ivory font-medium">B.Tech IT</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <MapPin size={14} className="text-[#c7a86b] mt-0.5 shrink-0" />
+                <div>
+                  <div className="text-[10px] font-mono text-zinc-500 uppercase">Base</div>
+                  <div className="text-xs text-ivory font-medium">Chennai, IN</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <Languages size={14} className="text-[#c7a86b] mt-0.5 shrink-0" />
+                <div>
+                  <div className="text-[10px] font-mono text-zinc-500 uppercase">Spoken</div>
+                  <div className="text-xs text-ivory font-medium">English, Tamil</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
 
-          {/* Core Areas of Competence */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {FOCUS_AREAS.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.55, delay: 0.2 + index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ y: -4 }}
-                  className="h-full"
-                >
-                  <SpotlightCard className="surface-luxury p-6 rounded-xl flex flex-col justify-between h-full border border-white/[0.06] hover:border-[#C7A86B]/40 transition-colors duration-300">
-                    <div>
-                      <div className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center mb-5 text-[#C7A86B] group-hover:scale-110 transition-transform duration-300">
-                        <Icon size={18} />
-                      </div>
-                      <h3 className="h3-sub text-base font-semibold text-ivory mb-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-silver leading-relaxed font-normal">
-                        {item.description}
-                      </p>
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
+          {/* Compact 2x2 Impact Stats Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, delay: 0.06 }}
+            className="lg:col-span-4 grid grid-cols-2 gap-3"
+          >
+            {STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="dev-card rounded-2xl p-5 flex flex-col justify-between"
+              >
+                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                  {stat.label}
+                </span>
+                <div className="text-2xl sm:text-3xl font-bold text-ivory tracking-tight mt-3">
+                  <AnimatedCounter
+                    value={stat.value}
+                    decimals={stat.decimals || 0}
+                    suffix={stat.suffix}
+                  />
+                </div>
+              </div>
+            ))}
+          </motion.div>
+
+          {/* 3 Focus Pillar Cards */}
+          {PILLARS.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: 0.08 + idx * 0.05 }}
+                className="lg:col-span-4 dev-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="w-8 h-8 rounded-lg bg-[#c7a86b]/10 border border-[#c7a86b]/25 flex items-center justify-center text-[#c7a86b] mb-3.5">
+                    <Icon size={16} />
+                  </div>
+                  <h3 className="text-base font-semibold text-ivory mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-silver leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="tag-standard text-[10px]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

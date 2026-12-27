@@ -1,69 +1,75 @@
-import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { Search, Sparkles } from 'lucide-react';
-import SpotlightCard from './SpotlightCard';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, X } from 'lucide-react';
 
 const SKILL_DOMAINS = [
   {
-    category: 'Programming Languages',
-    id: 'programming',
+    id: 'languages',
+    category: 'Languages & Frontend',
     skills: [
       { name: 'Python', level: null },
       { name: 'TypeScript', level: 'Working Knowledge' },
       { name: 'JavaScript', level: 'Working Knowledge' },
       { name: 'SQL', level: 'Working Knowledge' },
+      { name: 'Angular 14', level: 'Working Knowledge' },
+      { name: 'React.js', level: 'Learning' },
+      { name: 'HTML5 / CSS3', level: null },
+      { name: 'Bootstrap', level: 'Working Knowledge' },
       { name: 'Java', level: 'Basics' },
     ],
   },
   {
-    category: 'Frontend Development',
-    id: 'frontend',
-    skills: [
-      { name: 'Angular 14', level: 'Working Knowledge' },
-      { name: 'HTML5', level: null },
-      { name: 'CSS3', level: null },
-      { name: 'Bootstrap', level: 'Working Knowledge' },
-      { name: 'React.js', level: 'Learning' },
-    ],
-  },
-  {
-    category: 'Backend & Databases',
     id: 'backend',
+    category: 'Backend & Data',
     skills: [
       { name: 'Flask', level: null },
+      { name: 'FastAPI', level: null },
       { name: 'REST APIs', level: 'Working Knowledge' },
-      { name: 'PostgreSQL', level: 'Working Knowledge' },
       { name: 'Pandas', level: 'Working Knowledge' },
+      { name: 'PostgreSQL', level: 'Working Knowledge' },
+      { name: 'Azure SQL', level: null },
       { name: 'Node.js', level: 'Basics' },
+      { name: 'Express.js', level: null },
     ],
   },
   {
-    category: 'AI & Computer Vision',
-    id: 'ai-vision',
+    id: 'genai',
+    category: 'AI, GenAI & ML',
     skills: [
+      { name: 'LLMs & Prompt Eng.', level: null },
+      { name: 'Azure OpenAI', level: null },
+      { name: 'Azure AI Foundry SDK', level: null },
+      { name: 'RAG', level: 'Basics' },
+      { name: 'LangGraph', level: null },
+      { name: 'FAISS & BM25 Search', level: null },
+      { name: 'Vector Embeddings', level: null },
       { name: 'Machine Learning', level: 'Working Knowledge' },
       { name: 'Computer Vision', level: 'Working Knowledge' },
       { name: 'OpenCV', level: 'Working Knowledge' },
+      { name: 'Scikit-learn & NumPy', level: null },
       { name: 'NLP Fundamentals', level: null },
-      { name: 'LLM Fundamentals', level: null },
-      { name: 'Prompt Engineering', level: null },
-      { name: 'RAG', level: 'Basics' },
+      { name: 'Agentic AI', level: 'Learning' },
     ],
   },
   {
-    category: 'Cloud & Authentication',
     id: 'cloud',
+    category: 'Cloud, Auth & DevOps',
     skills: [
       { name: 'Microsoft Azure', level: 'Basics' },
-      { name: 'Azure AD', level: null },
+      { name: 'Azure App Service', level: null },
+      { name: 'Azure AD / Entra ID', level: null },
       { name: 'MSAL', level: null },
-      { name: 'Azure AI Foundry SDK', level: null },
       { name: 'AWS', level: 'Learning' },
+      { name: 'Docker', level: 'Working Knowledge' },
+      { name: 'Kubernetes', level: null },
+      { name: 'Jenkins', level: 'Basics' },
+      { name: 'GitHub Actions', level: null },
+      { name: 'Linux', level: 'Working Knowledge' },
     ],
   },
   {
-    category: 'Mainframe Systems',
     id: 'mainframe',
+    category: 'Mainframe Systems',
     skills: [
       { name: 'SDSF', level: 'Working Knowledge' },
       { name: 'ISPF', level: 'Working Knowledge' },
@@ -75,172 +81,168 @@ const SKILL_DOMAINS = [
     ],
   },
   {
-    category: 'Developer Tools & Practices',
-    id: 'tools',
+    id: 'practices',
+    category: 'Core CS & Engineering',
     skills: [
       { name: 'Git / GitHub', level: 'Working Knowledge' },
-      { name: 'Linux', level: 'Working Knowledge' },
-      { name: 'Docker', level: 'Working Knowledge' },
-      { name: 'VS Code', level: null },
-      { name: 'CI/CD', level: 'Basics' },
       { name: 'Agile / Scrum', level: 'Working Knowledge' },
       { name: 'SDLC', level: 'Working Knowledge' },
       { name: 'Code Reviews', level: 'Working Knowledge' },
+      { name: 'DSA', level: 'Basics' },
+      { name: 'OOP', level: null },
+      { name: 'System Design', level: null },
+      { name: 'Microservices', level: null },
+      { name: 'VS Code', level: null },
     ],
   },
 ];
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Categories' },
-  { id: 'programming', label: 'Programming' },
-  { id: 'frontend', label: 'Frontend' },
+  { id: 'all', label: 'All' },
+  { id: 'languages', label: 'Languages & UI' },
   { id: 'backend', label: 'Backend & Data' },
-  { id: 'ai-vision', label: 'AI & Vision' },
+  { id: 'genai', label: 'AI & ML' },
+  { id: 'cloud', label: 'Cloud & DevOps' },
   { id: 'mainframe', label: 'Mainframe' },
-  { id: 'tools', label: 'Tools & DevOps' },
+  { id: 'practices', label: 'Core CS & Tools' },
 ];
 
 export default function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
   const [activeFilter, setActiveFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [query, setQuery] = useState('');
 
-  // Filter skills by category and search query
-  const filteredDomains = SKILL_DOMAINS.filter((domain) => {
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const visibleDomains = SKILL_DOMAINS.filter((domain) => {
     if (activeFilter !== 'all' && domain.id !== activeFilter) return false;
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    const hasCategoryMatch = domain.category.toLowerCase().includes(q);
-    const hasSkillMatch = domain.skills.some((s) => s.name.toLowerCase().includes(q));
-    return hasCategoryMatch || hasSkillMatch;
+    if (!normalizedQuery) return true;
+    return (
+      domain.category.toLowerCase().includes(normalizedQuery) ||
+      domain.skills.some((s) => s.name.toLowerCase().includes(normalizedQuery))
+    );
   });
 
   return (
-    <section id="skills" className="py-24 sm:py-28 border-t border-white/[0.05] bg-[#0E0E10]">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* Section Header */}
-          <div className="max-w-3xl mb-10">
-            <span className="eyebrow-label mb-3">TECHNICAL SKILLS</span>
-            <h2 className="h2-editorial mb-4">
-              Tools I use to turn ideas into software.
-            </h2>
-            <p className="body-editorial">
-              Technologies and tools I work with day-to-day, categorized honestly based on hands-on project and production experience.
-            </p>
+    <section id="skills" className="py-16 sm:py-20 border-t border-white/[0.06] bg-[#0b0b0e]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="eyebrow-label mb-2">TECH STACK</span>
+            <h2 className="h2-section">Skills &amp; Tools</h2>
           </div>
 
-          {/* Interactive Filter Controls Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/[0.06]">
-            {/* Animated Category Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-              {CATEGORIES.map((cat) => {
-                const isActive = activeFilter === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => setActiveFilter(cat.id)}
-                    className={`relative px-3.5 py-1.5 text-xs rounded-full font-medium transition-colors whitespace-nowrap ${
-                      isActive ? 'text-[#0B0B0C]' : 'text-silver hover:text-white'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeSkillTab"
-                        className="absolute inset-0 bg-[#C7A86B] rounded-full shadow-[0_0_15px_rgba(199,168,107,0.35)]"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      />
-                    )}
-                    <span className="relative z-10">{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Quick Live Search Input */}
-            <div className="relative max-w-xs w-full">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-silver/60" />
-              <input
-                type="text"
-                placeholder="Filter skill (e.g. Python, Angular)..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#18181B] text-xs text-ivory pl-9 pr-3 py-2 rounded-lg border border-white/[0.08] focus:border-[#C7A86B]/60 focus:outline-none transition-colors placeholder:text-silver/40 font-mono"
-              />
-            </div>
+          <div className="relative w-full md:w-64">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search Python, Docker, RAG..."
+              aria-label="Search skills"
+              className="w-full bg-[#141418] text-xs font-mono text-ivory pl-9 pr-8 py-2 rounded-lg border border-white/[0.08] focus:border-[#c7a86b]/60 focus:outline-none placeholder:text-zinc-500 transition-colors"
+            />
+            {query && (
+              <button
+                onClick={() => setQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white"
+                aria-label="Clear search"
+              >
+                <X size={13} />
+              </button>
+            )}
           </div>
+        </div>
 
-          {/* Clean Editorial Animated Grid */}
-          <motion.div 
-            layout 
-            className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredDomains.map((domain, domainIdx) => (
-                <motion.div
-                  key={domain.category}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 0.04 * domainIdx,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  whileHover={{ y: -3 }}
-                  className="h-full"
-                >
-                  <SpotlightCard className="surface-luxury p-6 rounded-xl border border-white/[0.06] hover:border-[#C7A86B]/35 flex flex-col justify-between h-full transition-all duration-300">
-                    <div>
-                      {/* Category Title */}
-                      <div className="pb-3 mb-4 border-b border-white/[0.07] flex items-center justify-between">
-                        <h3 className="h3-sub text-xs font-semibold tracking-wider text-ivory uppercase">
-                          {domain.category}
-                        </h3>
-                        <span className="text-[10px] font-mono text-[#C7A86B]/80">
-                          {domain.skills.length}
+        {/* Category Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-7">
+          {CATEGORIES.map((cat) => {
+            const active = activeFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveFilter(cat.id)}
+                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                  active
+                    ? 'text-[#09090b]'
+                    : 'text-silver hover:text-white bg-[#141418] border border-white/[0.07]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="skill-filter-pill"
+                    className="absolute inset-0 bg-[#c7a86b] rounded-lg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Compact Skill Grid */}
+        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <AnimatePresence mode="popLayout">
+            {visibleDomains.map((domain) => (
+              <motion.div
+                key={domain.id}
+                layout
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.22 }}
+                className="dev-card rounded-2xl p-5 flex flex-col"
+              >
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.07]">
+                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ivory">
+                    {domain.category}
+                  </h3>
+                  <span className="text-[10px] font-mono text-[#c7a86b]">
+                    {domain.skills.length}
+                  </span>
+                </div>
+
+                <ul className="space-y-1.5">
+                  {domain.skills.map((skill) => {
+                    const isMatch =
+                      normalizedQuery &&
+                      skill.name.toLowerCase().includes(normalizedQuery);
+                    return (
+                      <li
+                        key={skill.name}
+                        className={`flex items-center justify-between gap-2 text-[13px] py-1 px-1.5 rounded-md transition-colors ${
+                          isMatch ? 'bg-[#c7a86b]/[0.1]' : 'hover:bg-white/[0.025]'
+                        }`}
+                      >
+                        <span className={isMatch ? 'text-white font-medium' : 'text-zinc-300'}>
+                          {skill.name}
                         </span>
-                      </div>
-
-                      {/* Skills List */}
-                      <ul className="space-y-2">
-                        {domain.skills.map((skill) => (
-                          <li
-                            key={skill.name}
-                            className="flex items-center justify-between text-sm py-1 border-b border-white/[0.02] last:border-none group/item"
+                        {skill.level && (
+                          <span
+                            className={
+                              skill.level === 'Working Knowledge'
+                                ? 'tag-working-knowledge'
+                                : 'tag-muted'
+                            }
                           >
-                            <span className="text-silver group-hover/item:text-ivory group-hover/item:translate-x-0.5 transition-all duration-200">
-                              {skill.name}
-                            </span>
-
-                            {skill.level && (
-                              <span
-                                className={
-                                  skill.level === 'Working Knowledge'
-                                    ? 'tag-working-knowledge group-hover/item:border-[#C7A86B]/70 transition-colors'
-                                    : 'tag-standard'
-                                }
-                              >
-                                {skill.level}
-                              </span>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                            {skill.level}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </motion.div>
+
+        {visibleDomains.length === 0 && (
+          <div className="text-center py-10 text-sm text-silver font-mono">
+            No skills match "{query}".
+          </div>
+        )}
       </div>
     </section>
   );
